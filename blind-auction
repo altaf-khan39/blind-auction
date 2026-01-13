@@ -1,0 +1,26 @@
+bid = {}
+print("***WELCOME TO BLIND AUCTION***\n")
+resume = True
+while resume:
+    name = input("What is your name?\n").strip()
+    try:
+        amount = int(input("What is the amount you would like to bid?\n$"))
+    except ValueError:
+        print("Enter only numbers please!")
+        continue
+
+    bid[name] = amount
+
+    others = input("Are there any other participants? \n please type 'yes' or 'no'\n").lower().strip()
+    if others == "no":
+        resume = False
+    elif others == "yes":
+        print("\n"*20)
+        pass
+    else:
+        print("please check the inputs again")
+        continue
+
+winner = max(bid, key = bid.get)
+highest = bid[winner]
+print(f"\nThe winner of this Auction is {winner} with the highest bidding amount of {highest}")
